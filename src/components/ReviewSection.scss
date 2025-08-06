@@ -1,0 +1,563 @@
+// ===== SCSS Variables =====
+$primary-bg: #1a1d29;
+$secondary-bg: #2d3748;
+$card-bg: #1e2134;
+$border-color: #4a5568;
+$text-primary: #e9ecef;
+$text-secondary: #a0aec0;
+$text-muted: #718096;
+$accent-color: #fbbf24;
+$success-color: #10b981;
+$danger-color: #ef4444;
+$warning-color: #f59e0b;
+
+// ===== Mixins =====
+@mixin card-style {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+@mixin button-style($color: $accent-color) {
+  background-color: $color;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-color: darken($color, 10%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($color, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+@mixin input-style {
+  background-color: $secondary-bg !important;
+  border: 1px solid $border-color !important;
+  color: $text-primary !important;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: $accent-color !important;
+    box-shadow: 0 0 0 0.2rem rgba($accent-color, 0.25) !important;
+    background-color: lighten($secondary-bg, 5%) !important;
+  }
+
+  &::placeholder {
+    color: $text-muted !important;
+  }
+}
+
+// ===== Main Component Styles =====
+.review-section {
+  background: linear-gradient(
+    135deg,
+    $primary-bg 0%,
+    darken($primary-bg, 5%) 100%
+  );
+  color: $text-primary;
+  min-height: 100vh;
+  padding: 2rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  // ===== Statistics Cards =====
+  .stats-card {
+    @include card-style;
+
+    .overall-rating {
+      .rating-display {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: $accent-color;
+        text-shadow: 0 2px 4px rgba($accent-color, 0.3);
+      }
+
+      .stars-container {
+        gap: 0.25rem;
+
+        .star-icon {
+          filter: drop-shadow(0 1px 2px rgba($accent-color, 0.3));
+        }
+      }
+    }
+
+    .distribution-bars {
+      .rating-row {
+        margin-bottom: 0.75rem;
+
+        .rating-number {
+          min-width: 1.5rem;
+          font-weight: 700;
+          color: $accent-color;
+        }
+
+        .progress-container {
+          height: 10px;
+          background-color: darken($secondary-bg, 10%);
+          border-radius: 5px;
+          overflow: hidden;
+
+          .progress-fill {
+            height: 100%;
+            background: linear-gradient(
+              90deg,
+              $accent-color 0%,
+              lighten($accent-color, 10%) 100%
+            );
+            border-radius: 5px;
+            transition: width 0.8s ease-out;
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1);
+          }
+        }
+
+        .count-badge {
+          min-width: 2rem;
+          text-align: center;
+          font-weight: 600;
+          color: $text-secondary;
+        }
+      }
+    }
+  }
+
+  // ===== Review Form =====
+  .review-form-card {
+    @include card-style;
+
+    .card-header {
+      background: linear-gradient(
+        135deg,
+        $secondary-bg 0%,
+        lighten($secondary-bg, 5%) 100%
+      );
+      border-bottom: 1px solid $border-color;
+      border-radius: 0.75rem 0.75rem 0 0 !important;
+
+      .form-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $text-primary;
+        margin: 0;
+
+        .title-icon {
+          color: $accent-color;
+        }
+      }
+    }
+
+    .form-container {
+      .form-group {
+        margin-bottom: 1.5rem;
+
+        .form-label {
+          font-weight: 600;
+          color: $text-primary;
+          margin-bottom: 0.5rem;
+          display: flex;
+          align-items: center;
+
+          .label-icon {
+            color: $accent-color;
+            margin-right: 0.5rem;
+          }
+        }
+
+        .form-control {
+          @include input-style;
+        }
+
+        .character-counter {
+          font-size: 0.875rem;
+          color: $text-muted;
+          text-align: right;
+          margin-top: 0.25rem;
+
+          &.near-limit {
+            color: $warning-color;
+          }
+
+          &.at-limit {
+            color: $danger-color;
+          }
+        }
+      }
+
+      .rating-selector {
+        .stars-row {
+          gap: 0.5rem;
+
+          .star-button {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+
+            &:hover {
+              transform: scale(1.1);
+            }
+
+            &.active {
+              color: $accent-color;
+              filter: drop-shadow(0 2px 6px rgba($accent-color, 0.4));
+            }
+
+            &.inactive {
+              color: $text-muted;
+            }
+          }
+        }
+
+        .rating-label {
+          margin-left: 1rem;
+          font-weight: 600;
+
+          &.excellent {
+            color: $success-color;
+          }
+          &.very-good {
+            color: lighten($success-color, 10%);
+          }
+          &.good {
+            color: $accent-color;
+          }
+          &.fair {
+            color: $warning-color;
+          }
+          &.poor {
+            color: $danger-color;
+          }
+        }
+      }
+
+      .submit-button {
+        @include button-style($accent-color);
+        font-size: 1.1rem;
+        padding: 0.875rem 2rem;
+
+        .button-icon {
+          margin-right: 0.5rem;
+        }
+
+        .spinner {
+          margin-right: 0.5rem;
+        }
+
+        &.disabled {
+          background-color: $text-muted;
+
+          &:hover {
+            background-color: $text-muted;
+            transform: none;
+            box-shadow: none;
+          }
+        }
+      }
+    }
+  }
+
+  // ===== Reviews List =====
+  .reviews-list-card {
+    @include card-style;
+
+    .card-header {
+      background: linear-gradient(
+        135deg,
+        $secondary-bg 0%,
+        lighten($secondary-bg, 5%) 100%
+      );
+      border-bottom: 1px solid $border-color;
+      border-radius: 0.75rem 0.75rem 0 0 !important;
+
+      .reviews-header {
+        .reviews-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: $text-primary;
+          margin: 0;
+        }
+
+        .sort-controls {
+          .sort-label {
+            color: $text-secondary;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0;
+          }
+
+          .sort-select {
+            @include input-style;
+            width: auto;
+            min-width: 140px;
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
+          }
+        }
+      }
+    }
+
+    .reviews-container {
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: $text-muted;
+
+        .empty-icon {
+          opacity: 0.5;
+          margin-bottom: 1rem;
+        }
+
+        h5 {
+          color: $text-secondary;
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      .review-item {
+        margin-bottom: 1.5rem;
+
+        .review-card {
+          background: rgba($secondary-bg, 0.3);
+          border: 1px solid rgba($border-color, 0.5);
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba($secondary-bg, 0.5);
+            border-color: rgba($accent-color, 0.3);
+            transform: translateY(-1px);
+          }
+
+          .review-content {
+            .reviewer-avatar {
+              width: 50px;
+              height: 50px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 700;
+              font-size: 1.125rem;
+              color: #000;
+              margin-right: 1rem;
+              flex-shrink: 0;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            }
+
+            .review-details {
+              flex: 1;
+
+              .review-header {
+                display: flex;
+                justify-content: between;
+                align-items: flex-start;
+                margin-bottom: 0.75rem;
+
+                .reviewer-info {
+                  .reviewer-name {
+                    font-size: 1.125rem;
+                    font-weight: 600;
+                    color: $text-primary;
+                    margin-bottom: 0.25rem;
+                  }
+
+                  .rating-display {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.25rem;
+
+                    .rating-stars {
+                      display: flex;
+                      gap: 0.125rem;
+                    }
+
+                    .rating-text {
+                      margin-left: 0.5rem;
+                      font-size: 0.875rem;
+                      color: $text-secondary;
+                    }
+                  }
+                }
+
+                .review-time {
+                  display: flex;
+                  align-items: center;
+                  color: $text-muted;
+                  font-size: 0.875rem;
+
+                  .time-icon {
+                    margin-right: 0.25rem;
+                  }
+                }
+              }
+
+              .review-comment {
+                color: $text-primary;
+                line-height: 1.6;
+                margin: 0;
+                font-size: 1rem;
+              }
+            }
+          }
+        }
+      }
+
+      .show-more-section {
+        text-align: center;
+        margin-top: 2rem;
+
+        .show-more-button {
+          @include button-style(transparent);
+          color: $accent-color;
+          border: 2px solid $accent-color;
+          background: transparent;
+
+          &:hover {
+            background-color: $accent-color;
+            color: $primary-bg;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ===== Responsive Design =====
+@media (max-width: 768px) {
+  .review-section {
+    padding: 1rem 0;
+
+    .stats-card .overall-rating .rating-display {
+      font-size: 2.5rem;
+    }
+
+    .review-form-card .form-container {
+      .rating-selector .stars-row {
+        justify-content: center;
+      }
+
+      .submit-button {
+        width: 100%;
+      }
+    }
+
+    .reviews-list-card .card-header .reviews-header {
+      flex-direction: column;
+      gap: 1rem;
+
+      .sort-controls {
+        align-self: stretch;
+
+        .sort-select {
+          width: 100%;
+        }
+      }
+    }
+
+    .review-item .review-card .review-content {
+      .reviewer-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .review-details .review-header {
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .review-time {
+          align-self: flex-start;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .review-section {
+    .review-form-card .form-container .rating-selector {
+      .stars-row {
+        gap: 0.75rem;
+
+        .star-button {
+          width: 2rem;
+          height: 2rem;
+        }
+      }
+
+      .rating-label {
+        margin-left: 0;
+        margin-top: 0.5rem;
+        text-align: center;
+      }
+    }
+  }
+}
+
+// ===== Animation Classes =====
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ===== Utility Classes =====
+.text-accent {
+  color: $accent-color !important;
+}
+
+.bg-accent {
+  background-color: $accent-color !important;
+}
+
+.border-accent {
+  border-color: $accent-color !important;
+}
+
+.shadow-accent {
+  box-shadow: 0 4px 12px rgba($accent-color, 0.2) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.transition-all {
+  transition: all 0.3s ease !important;
+}
